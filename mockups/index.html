@@ -168,7 +168,7 @@ h2{font-size:clamp(2.4rem,6vw,6rem)}
 
 <main id="top">
 <section class="hero">
-  <canvas data-cy=".36" data-top="0" data-fade=".42" aria-hidden="true"></canvas>
+  <canvas data-top=".17" data-fade=".46" aria-hidden="true"></canvas>
   <div class="wrap">
     <h1 class="wide"><span class="sr">Abimanyu Bhamakerti</span><span aria-hidden="true" id="h1"></span></h1>
     <div class="row late">
@@ -211,7 +211,7 @@ h2{font-size:clamp(2.4rem,6vw,6rem)}
 </section>
 
 <section class="contact" id="contact">
-  <canvas data-cy=".2" data-top=".14" data-fade=".2" aria-hidden="true"></canvas>
+  <canvas data-top=".2" data-fade=".3" aria-hidden="true"></canvas>
   <div class="wrap">
     <h2 class="wide up"><span>Open to new opportunities</span></h2>
     <a class="mail" href="mailto:abimanyu.bhamakerti@gmail.com">abimanyu.bhamakerti@gmail.com</a>
@@ -307,44 +307,53 @@ addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimatio
 addEventListener('resize', onScroll)
 onScroll()
 
-/* ---------- light fibres: a twisted bundle carrying pulses (WebGL) ---------- */
-const VERT = `
-attribute vec2 p;      // position along the strand 0..1, side -1/+1
-attribute vec4 s;      // angle, radius, speed, offset
-uniform vec2 size; uniform float t, cy, pull; uniform vec2 m;
-varying float vu, vside, vdepth, vy; varying vec2 vk;
-float phase(float u){ return s.x + u*4.4 + t*.22 + sin(u*5. + t*.3)*.35; }
-float yAt(float u){
-  float open = .06 + 1.25*pow(abs(u-.56)+.0001, 1.35);  // tight at the waist, open at both ends
-  float y = cy*size.y + sin(u*3.1 + t*.18)*size.y*.05 + sin(phase(u))*s.y*open*size.y*.72;
-  float dx = u*size.x - m.x;
-  return y + (y - m.y)*exp(-dx*dx/57800.)*pull*.55;
-}
+/* ---------- block field: columns rise under the pointer, clicks send a wave (WebGL2) ---------- */
+const VERT = `#version 300 es
+in vec3 p; in vec3 nrm; in vec3 cell;       // unit cube, face normal, grid x/z + random
+uniform mat4 vp; uniform float t, pull; uniform vec2 m; uniform vec3 waves[6]; // x, z, age
+out vec3 vn; out vec3 vp3; out vec2 vuv; out float vtop, vheat, vrnd, vdist;
 void main(){
-  float u = p.x, y = yAt(u), e = .004;
-  vec2 dir = normalize(vec2(e*size.x, yAt(u+e) - y));
-  vdepth = cos(phase(u))*.5 + .5;
-  float w = 1.1 + vdepth*1.3;
-  vec2 pos = vec2(u*size.x, y) + vec2(-dir.y, dir.x)*p.y*w;
-  vu = u; vside = p.y; vy = y/size.y; vk = s.zw;
-  gl_Position = vec4(pos.x/size.x*2.-1., 1.-pos.y/size.y*2., 0., 1.);
+  vec2 c = cell.xy;
+  float swell = sin(c.x*.30 + t*.45)*.5 + sin(c.y*.42 - t*.36 + c.x*.16)*.5;
+  float d = distance(c, m);
+  float heat = exp(-d*d/9.)*pull;
+  float h = swell*.75 + cell.z*.55 + heat*2.7;
+  for (int i = 0; i < 6; i++) {
+    float age = waves[i].z; if (age < 0.) continue;
+    float r = distance(c, waves[i].xy) - age*8.5;
+    float k = exp(-r*r/2.2)*exp(-age*.75);
+    h += k*1.9; heat += k*.9;
+  }
+  vec3 w = vec3(c.x + p.x*.45, mix(-7., h, p.y), c.y + p.z*.45);
+  vn = nrm; vp3 = w; vuv = nrm.y > .5 ? p.xz : vec2(nrm.x != 0. ? p.z : p.x, 0.);
+  vtop = h; vheat = clamp(heat, 0., 1.); vrnd = cell.z; vdist = -c.y;
+  gl_Position = vp*vec4(w, 1.);
 }`
-const FRAG = `
+const FRAG = `#version 300 es
 precision highp float;
-uniform float t, top, fade;
-varying float vu, vside, vdepth, vy; varying vec2 vk;
+in vec3 vn; in vec3 vp3; in vec2 vuv; in float vtop, vheat, vrnd, vdist;
+uniform vec2 px; uniform float top, fade;
+out vec4 o;
 void main(){
-  float front = mod(t*vk.x + vk.y, 1.25) - .1;
-  float back = front - vu;                                  // distance behind the pulse head
-  float pulse = back > 0. ? pow(max(0., 1.-back/.13), 1.6) : 0.;
-  vec3 col = mix(vec3(.59,.87,.91), vec3(1.,.67,.48), vk.y);
-  float edge = 1. - smoothstep(.35, 1., abs(vside));
-  float quiet = (1. - .95*smoothstep(fade, fade+.34, vy)) * smoothstep(-.001, top, vy);          // fades behind the text
-  float a = (.06 + vdepth*.2 + pulse*.95)*edge*quiet;
-  gl_FragColor = vec4(mix(col, vec3(1.), pulse*.35)*a, a);
+  vec3 deep = vec3(.027,.082,.102), petrol = vec3(.09,.23,.27), ice = vec3(.62,.86,.89), copper = vec3(1.,.66,.47);
+  float lift = smoothstep(-.6, 1.5, vtop - vheat*2.);
+  vec3 cool = mix(petrol, ice, lift*lift*.5 + vrnd*vrnd*.12);
+  vec3 base = mix(cool, copper, smoothstep(.05, .75, vheat));
+  float edge = smoothstep(.84, .97, max(abs(vuv.x), abs(vuv.y)));
+  vec3 col;
+  if (vn.y > .5) col = base*(.72 + .55*edge);
+  else {
+    float down = max(0., vtop - vp3.y);                                   // light spills over the rim, then dies
+    col = mix(deep*.5, base*(vn.z > .5 ? .5 : .28), exp(-down*.85)) + base*.5*exp(-down*22.);
+  }
+  float y = 1. - gl_FragCoord.y/px.y;
+  float fog = smoothstep(8., 30., vdist);                        // far rows sink into the page
+  float quiet = smoothstep(fade, fade + .3, y);                  // and the area behind the text stays calm
+  col = mix(col, deep, max(max(fog, quiet*.97), (1. - smoothstep(-.001, top, y))*.9));
+  o = vec4(col, 1.);
 }`
-function fibres(cv) {
-  const gl = cv.getContext('webgl', { antialias: true, premultipliedAlpha: true })
+function blocks(cv) {
+  const gl = cv.getContext('webgl2', { antialias: true })
   if (!gl) return // the page works without it
   const prog = gl.createProgram()
   for (const [type, src] of [[gl.VERTEX_SHADER, VERT], [gl.FRAGMENT_SHADER, FRAG]]) {
@@ -353,38 +362,76 @@ function fibres(cv) {
   gl.linkProgram(prog)
   if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return console.error(gl.getProgramInfoLog(prog))
   gl.useProgram(prog)
-  const U = Object.fromEntries(['size', 't', 'cy', 'pull', 'm', 'top', 'fade'].map(k => [k, gl.getUniformLocation(prog, k)]))
-  const N = innerWidth < 700 ? 56 : 130, SEG = 90, v = []
-  for (let i = 0; i < N; i++) {
-    const s = [i / N * Math.PI * 2, .35 + .65 * ((i * 7919 % 100) / 100), .05 + (i * 31 % 17) / 17 * .09, (i * 137 % 100) / 100]
-    for (let j = 0; j < SEG; j++) for (const [k, side] of [[0, -1], [0, 1], [1, -1], [1, -1], [0, 1], [1, 1]]) v.push((j + k) / SEG, side, ...s)
-  }
-  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(v), gl.STATIC_DRAW)
-  ;[['p', 2, 0], ['s', 4, 8]].forEach(([k, n, o]) => { const l = gl.getAttribLocation(prog, k); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, n, gl.FLOAT, false, 24, o) })
-  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE)
-  for (const k of ['cy', 'top', 'fade']) gl.uniform1f(U[k], +cv.dataset[k])
+  const U = Object.fromEntries(['vp', 't', 'pull', 'm', 'waves', 'px', 'top', 'fade'].map(k => [k, gl.getUniformLocation(prog, k)]))
+  gl.uniform1f(U.top, +cv.dataset.top); gl.uniform1f(U.fade, cv.dataset.fade - (innerWidth < 700 ? .14 : 0))
 
-  let mx = -1, my = 0, tx = -1, ty = 0, pull = 0, run = false, raf
+  // top, front, left, right: the camera never sees the back or the bottom
+  const quad = (n, a, b, c, d) => [a, b, c, a, c, d].flatMap(v => [...v, ...n])
+  const cube = new Float32Array([
+    quad([0, 1, 0], [-1, 1, 1], [1, 1, 1], [1, 1, -1], [-1, 1, -1]),
+    quad([0, 0, 1], [-1, 0, 1], [1, 0, 1], [1, 1, 1], [-1, 1, 1]),
+    quad([-1, 0, 0], [-1, 0, -1], [-1, 0, 1], [-1, 1, 1], [-1, 1, -1]),
+    quad([1, 0, 0], [1, 0, 1], [1, 0, -1], [1, 1, -1], [1, 1, 1]),
+  ].flat())
+  const cells = []
+  for (let z = 9; z > -31; z--) for (let x = -34; x <= 34; x++) cells.push(x, z, Math.abs(Math.sin(x * 127.1 + z * 311.7) * 43758.5453) % 1)
+  const attr = (k, n, stride, off, div) => { const l = gl.getAttribLocation(prog, k); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, n, gl.FLOAT, false, stride, off); gl.vertexAttribDivisor(l, div) }
+  const fill = d => { gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, d, gl.STATIC_DRAW) }
+  fill(cube); attr('p', 3, 24, 0, 0); attr('nrm', 3, 24, 12, 0)
+  fill(new Float32Array(cells)); attr('cell', 3, 12, 0, 1)
+  gl.enable(gl.DEPTH_TEST); gl.clearColor(.027, .082, .102, 1)
+
+  // camera
+  const norm = v => { const l = Math.hypot(...v); return v.map(x => x / l) }, dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
+  const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]
+  let eye, F, R, Up, tan, asp, sway = 0
+  function camera() {
+    eye = [6 + sway * 1.6, 10.5, 11] // off-axis, so no gap runs straight down the middle
+    F = norm([-1 - sway * .5 - eye[0], -4.6 - eye[1], -4 - eye[2]]); R = norm(cross(F, [0, 1, 0])); Up = cross(R, F)
+    tan = Math.tan(.42); const f = 1 / tan, n = .5, r = 90, A = (r + n) / (n - r), B = 2 * r * n / (n - r)
+    const V = [R, Up, F.map(v => -v)], T = V.map(v => -dot(v, eye)), M = new Float32Array(16)
+    for (let c = 0; c < 4; c++) {
+      const q = i => c < 3 ? V[i][c] : T[i]
+      M[c * 4] = f / asp * q(0); M[c * 4 + 1] = f * q(1); M[c * 4 + 2] = A * q(2) + (c === 3 ? B : 0); M[c * 4 + 3] = -q(2)
+    }
+    gl.uniformMatrix4fv(U.vp, false, M)
+  }
+  // where a screen point meets the field
+  function ground(e) {
+    const b = cv.getBoundingClientRect(), x = ((e.clientX - b.left) / b.width * 2 - 1) * tan * asp, y = (1 - (e.clientY - b.top) / b.height * 2) * tan
+    const d = F.map((v, i) => v + R[i] * x + Up[i] * y)
+    if (d[1] > -.02) return null
+    const k = (.6 - eye[1]) / d[1]
+    return [eye[0] + d[0] * k, Math.max(-30, eye[2] + d[2] * k)]
+  }
+  const waves = Array.from({ length: 6 }, () => [0, 0, -1e9]), flat = new Float32Array(18)
+  let next = 0, now = 0, idle = 0, m = [0, -6], to = m, pull = 0, over = false, want = 0, run = false, raf
+  const wave = q => { waves[next++ % 6] = [...q, now] }
   function size() {
     const d = Math.min(devicePixelRatio, 1.75)
-    cv.width = cv.clientWidth * d; cv.height = cv.clientHeight * d
-    gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(U.size, cv.clientWidth, cv.clientHeight)
+    cv.width = cv.clientWidth * d; cv.height = cv.clientHeight * d; asp = cv.width / cv.height
+    gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(U.px, cv.width, cv.height)
   }
   function draw(ms) {
-    if (tx >= 0) mx += (tx - mx) * .08
-    my += (ty - my) * .08; pull += ((tx < 0 ? 0 : 1) - pull) * .05
-    gl.uniform1f(U.t, ms / 1000); gl.uniform1f(U.pull, pull); gl.uniform2f(U.m, mx, my)
-    gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES, 0, v.length / 6)
+    now = ms / 1000
+    m = m.map((v, i) => v + (to[i] - v) * .1); pull += ((over ? 1 : 0) - pull) * .06; sway += (want - sway) * .04
+    if (now > idle) { if (idle) wave([(Math.random() - .5) * 18, -4 - Math.random() * 10]); idle = now + 4.5 } // keeps it alive on touch screens
+    camera()
+    waves.forEach((w, i) => { const age = now - w[2]; flat.set([w[0], w[1], age > 7 ? -1 : age], i * 3) })
+    gl.uniform3fv(U.waves, flat); gl.uniform1f(U.t, now); gl.uniform1f(U.pull, pull); gl.uniform2f(U.m, ...m)
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.drawArraysInstanced(gl.TRIANGLES, 0, 24, cells.length / 3)
     if (run) raf = requestAnimationFrame(draw)
   }
   size()
-  if (calm) { draw(9000); addEventListener('resize', () => { size(); draw(9000) }); return }
+  if (calm) { idle = 1e9; draw(9000); addEventListener('resize', () => { size(); draw(9000) }); return }
   addEventListener('resize', size)
-  cv.parentElement.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); tx = e.clientX - r.left; ty = e.clientY - r.top; if (mx < 0) { mx = tx; my = ty } })
-  cv.parentElement.addEventListener('pointerleave', () => { tx = -1 })
+  const box = cv.parentElement
+  box.addEventListener('pointermove', e => { if (!F) return; want = e.clientX / innerWidth * 2 - 1; const q = ground(e); if (q) { if (pull < .02) m = q; to = q; over = true } })
+  box.addEventListener('pointerleave', () => { over = false; want = 0 })
+  box.addEventListener('pointerdown', e => { const q = F && ground(e); if (q) { wave(q); idle = now + 6 } })
   new IntersectionObserver(([e]) => { cancelAnimationFrame(raf); run = e.isIntersecting; if (run) raf = requestAnimationFrame(draw) }).observe(cv)
 }
-$$('canvas').forEach(fibres)
+$$('canvas').forEach(blocks)
 </script>
 </body>
 </html>
