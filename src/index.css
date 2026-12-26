@@ -100,11 +100,10 @@ h2{font-size:clamp(2.4rem,6vw,6rem)}
 .areas button{background:none;border:0;color:var(--soft);font:inherit;font-size:1.15rem;min-height:44px;cursor:pointer;border-bottom:2px solid transparent;transition:color .25s,border-color .25s}
 .areas button:hover{color:var(--text)}
 .areas button[aria-pressed=true]{color:var(--copper);border-color:var(--copper)}
-.wall{display:flex;flex-wrap:wrap;gap:.1em .62em;margin-top:2.2rem;font-size:clamp(1.7rem,4.5vw,4.7rem);line-height:1.18;letter-spacing:-.03em}
+.wall{display:flex;flex-wrap:wrap;gap:.1em .62em;margin-top:2.2rem;font-size:clamp(1.6rem,3.9vw,4rem);line-height:1.2;letter-spacing:-.03em}
 .wall li{transition:color .35s}
-.L3{font-variation-settings:"wdth" 125,"wght" 800}
-.L2{font-variation-settings:"wdth" 98,"wght" 480}
-.L1{font-variation-settings:"wdth" 75,"wght" 260}
+.core{font-variation-settings:"wdth" 125,"wght" 800}
+.other{font-variation-settings:"wdth" 88,"wght" 340}
 .wall.pick li{color:#48636a}
 .wall.pick li.hit{color:var(--copper)}
 .key{display:flex;flex-wrap:wrap;gap:.4rem 2rem;margin-top:2.2rem}

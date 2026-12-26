@@ -4,65 +4,28 @@ export const data = {
   phone: '+62 812-9898-8735',
   github: 'github.com/AbimanyuB',
   githubUrl: 'https://github.com/AbimanyuB',
+  linkedin: 'linkedin.com/in/abimanyu-bhamakerti',
+  linkedinUrl: 'https://www.linkedin.com/in/abimanyu-bhamakerti',
   cvFile: '/cv/CV_Abimanyu_Bhamakerti_2026.pdf',
   tagline: 'Tech lead and senior fullstack developer in Bogor, Indonesia.',
   intro:
     'I build systems that carry heavy traffic: MyTelkomsel, an omnichannel CRM, and now hospital finance at Aido Health.',
 
+  // The "core stack" named in the CV summary; names must match skillCategories.
+  coreStack: ['React.js', 'Next.js', 'Node.js', 'TypeScript', 'Python', 'PostgreSQL', 'MySQL', 'Redis', 'RabbitMQ', 'AWS', 'GCP'],
+
   skillCategories: [
+    { category: 'Languages', skills: ['TypeScript', 'JavaScript', 'Python', 'PHP', 'Java', 'Kotlin', 'SQL'] },
     {
-      category: 'Frontend',
-      skills: [
-        { name: 'React JS', level: 'Expert' },
-        { name: 'Next JS', level: 'Expert' },
-        { name: 'TypeScript', level: 'Expert' },
-        { name: 'Redux / Saga', level: 'Expert' },
-      ],
+      category: 'Frontend & Mobile',
+      skills: ['React.js', 'Next.js', 'Redux', 'Vite', 'Tailwind CSS', 'React Native', 'Flutter', 'Android'],
     },
     {
-      category: 'Backend',
-      skills: [
-        { name: 'Node JS', level: 'Expert' },
-        { name: 'Nest JS', level: 'Expert' },
-        { name: 'Golang', level: 'Intermediate' },
-        { name: 'Laravel', level: 'Advanced' },
-      ],
+      category: 'Backend & Messaging',
+      skills: ['Node.js', 'NestJS', 'Express.js', 'Django', 'Laravel', 'REST APIs', 'Microservices', 'Socket.IO', 'WebRTC', 'RabbitMQ', 'Apache Kafka'],
     },
-    {
-      category: 'Mobile',
-      skills: [
-        { name: 'React Native', level: 'Advanced' },
-        { name: 'Android / Java', level: 'Advanced' },
-        { name: 'Flutter', level: 'Advanced' },
-      ],
-    },
-    {
-      category: 'Database',
-      skills: [
-        { name: 'PostgreSQL', level: 'Expert' },
-        { name: 'MySQL', level: 'Expert' },
-        { name: 'MongoDB', level: 'Expert' },
-        { name: 'Redis', level: 'Expert' },
-      ],
-    },
-    {
-      category: 'Cloud & DevOps',
-      skills: [
-        { name: 'AWS', level: 'Advanced' },
-        { name: 'GCP', level: 'Advanced' },
-        { name: 'Docker', level: 'Expert' },
-        { name: 'Jenkins', level: 'Advanced' },
-      ],
-    },
-    {
-      category: 'Real-time & Messaging',
-      skills: [
-        { name: 'RabbitMQ', level: 'Expert' },
-        { name: 'Apache Kafka', level: 'Advanced' },
-        { name: 'Socket.IO', level: 'Expert' },
-        { name: 'WebRTC', level: 'Intermediate' },
-      ],
-    },
+    { category: 'Databases', skills: ['PostgreSQL', 'MySQL', 'MongoDB', 'Redis'] },
+    { category: 'Cloud & DevOps', skills: ['AWS', 'GCP', 'Docker', 'Jenkins', 'Nginx', 'Gunicorn', 'CI/CD', 'Turborepo'] },
   ],
 
   experience: [
@@ -139,7 +102,7 @@ export const data = {
     {
       name: 'MyTelkomsel Web',
       description:
-        'Customer portal for Telkomsel, used by millions of people to manage accounts, subscribe to services, pay bills and get support.',
+        'Customer portal for Telkomsel, used by 10,000+ customers a day to manage accounts, subscribe to services, pay bills and get support.',
       url: 'https://my.telkomsel.com/login/web',
       stack: ['React', 'Node.js', 'MySQL', 'Redis', 'Docker', 'AWS'],
       category: 'Telecommunications',
@@ -224,7 +187,7 @@ export const data = {
       duration: 'Mar 2021 – Jul 2023',
     },
     {
-      degree: 'Diploma',
+      degree: "Associate's Degree (Diploma)",
       field: 'Computer Engineering',
       institution: 'IPB University',
       short: 'IPB',
@@ -233,7 +196,7 @@ export const data = {
   ],
 
   languages: [
-    { lang: 'Bahasa Indonesia', level: 'Fluent' },
-    { lang: 'English', level: 'Intermediate' },
+    { lang: 'Bahasa Indonesia', level: 'Native' },
+    { lang: 'English', level: 'Professional working proficiency' },
   ],
 }

@@ -42,7 +42,7 @@ src/
 │   ├── SectionTitle.tsx   # Heading that slides in when it enters the screen
 │   ├── Experience.tsx     # Roles with a year counter that follows the scroll
 │   ├── Portfolio.tsx      # Stacking project cards with screenshots
-│   ├── Skills.tsx         # Word wall, letter weight shows the level
+│   ├── Skills.tsx         # Word wall, heavy letters mark the core stack
 │   ├── Education.tsx      # Degrees + languages
 │   └── Contact.tsx        # Email, phone, GitHub, CV
 ├── lib/

@@ -2,8 +2,8 @@ import { useState } from 'react'
 import { data } from '../data/portfolio'
 import SectionTitle from './SectionTitle'
 
-// Heavier and wider letters mean a higher level.
-const levelClass: Record<string, string> = { Expert: 'L3', Advanced: 'L2', Intermediate: 'L1' }
+// Heavy, wide letters mark the core stack.
+const isCore = (skill: string) => data.coreStack.includes(skill)
 
 export default function Skills() {
   const [area, setArea] = useState<string | null>(null)
@@ -25,20 +25,17 @@ export default function Skills() {
       </div>
       <ul className={`wall ${area ? 'pick' : ''}`}>
         {data.skillCategories.flatMap(({ category, skills }) =>
-          skills.map(({ name, level }) => (
-            <li key={name} className={`${levelClass[level]} ${area === category ? 'hit' : ''}`}>
-              {name}
-              <span className="sr"> ({level})</span>
+          skills.map(skill => (
+            <li key={skill} className={`${isCore(skill) ? 'core' : 'other'} ${area === category ? 'hit' : ''}`}>
+              {skill}
+              {isCore(skill) && <span className="sr"> (core stack)</span>}
             </li>
           )),
         )}
       </ul>
       <p className="key">
-        {Object.entries(levelClass).map(([level, className]) => (
-          <b key={level} className={className}>
-            {level}
-          </b>
-        ))}
+        <b className="core">Core stack</b>
+        <b className="other">Also used</b>
       </p>
     </section>
   )

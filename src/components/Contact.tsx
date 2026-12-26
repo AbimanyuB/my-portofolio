@@ -21,6 +21,9 @@ export default function Contact() {
           <a className="txt" href={data.githubUrl} target="_blank" rel="noopener noreferrer">
             {data.github}
           </a>
+          <a className="txt" href={data.linkedinUrl} target="_blank" rel="noopener noreferrer">
+            {data.linkedin}
+          </a>
         </div>
         <p className="copy">
           © {new Date().getFullYear()} {data.name}
