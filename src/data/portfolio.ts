@@ -168,6 +168,15 @@ export const data = {
 
   portfolio: [
     {
+      name: 'AIDO Health',
+      description:
+        'Hospital information system for running daily operations and medical records. I work on its financial module.',
+      url: 'https://aido.id/',
+      stack: ['Node.js', 'Express.js', 'React.js', 'PostgreSQL', 'Redis', 'RabbitMQ', 'AWS'],
+      category: 'Healthcare',
+      cover: { image: '/projects/aido.webp', background: '#8fe3c4', text: '#0a1a4a' },
+    },
+    {
       name: 'MyTelkomsel Web',
       description:
         'Customer portal for Telkomsel, used by millions of people to manage accounts, subscribe to services, pay bills and get support.',
