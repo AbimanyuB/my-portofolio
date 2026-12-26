@@ -84,7 +84,12 @@ h2{font-size:clamp(2.4rem,6vw,6rem)}
 .face .shot{perspective:1400px;display:flex;align-items:center;padding:2.5rem 0 2.5rem 1rem;overflow:hidden}
 .face img{display:block;width:112%;max-width:none;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:8px 0 0 8px;box-shadow:0 30px 70px rgb(0 0 0/.35);transform:rotateY(calc(var(--r,0)*-16deg)) translateX(calc(var(--r,0)*14%))}
 .face .txt{text-decoration-color:currentColor;font-weight:650}
-.face .txt:hover{color:inherit;text-decoration-thickness:2px}
+.face .txt:hover,.face:hover .txt{color:inherit;text-decoration-thickness:2px}
+/* the link covers the whole card, so a click anywhere opens the project */
+.face{position:relative}
+.face .txt::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit}
+.face .txt:focus-visible{outline:none}
+.face .txt:focus-visible::after{border-radius:14px;outline:3px solid currentColor;outline-offset:-8px}
 .more{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem clamp(2rem,6vw,6rem);margin-top:5rem}
 .more h3{font-size:clamp(1.7rem,2.6vw,2.6rem)}
 .more p{margin-top:.7rem;max-width:44ch}
