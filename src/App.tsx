@@ -5,13 +5,12 @@ import Portfolio from './components/Portfolio'
 import Skills from './components/Skills'
 import Education from './components/Education'
 import Contact from './components/Contact'
-import Footer from './components/Footer'
 
 export default function App() {
   return (
     <>
       <Navbar />
-      <main>
+      <main id="top">
         <Hero />
         <Experience />
         <Portfolio />
@@ -19,7 +18,6 @@ export default function App() {
         <Education />
         <Contact />
       </main>
-      <Footer />
     </>
   )
 }

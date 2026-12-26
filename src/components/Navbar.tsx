@@ -1,53 +1,46 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { data } from '../data/portfolio'
+import { useScroll } from '../lib/useScroll'
 
 const links = [
   { label: 'Experience', href: '#experience' },
   { label: 'Projects', href: '#portfolio' },
   { label: 'Skills', href: '#skills' },
-  { label: 'Education', href: '#education' },
   { label: 'Contact', href: '#contact' },
 ]
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
+  const [solid, setSolid] = useState(false)
+  const [away, setAway] = useState(false)
+  const lastY = useRef(0)
+
+  useScroll(() => {
+    const y = scrollY
+    setSolid(y > 60)
+    if (Math.abs(y - lastY.current) > 6) {
+      setAway(y > lastY.current && y > 300)
+      lastY.current = y
+    }
+  })
+
+  const state = [open && 'open', solid && 'solid', away && !open && 'away'].filter(Boolean).join(' ')
 
   return (
-    <header
-      className="on-pine sticky top-0 z-10 bg-pine text-white"
-      onKeyDown={e => e.key === 'Escape' && setOpen(false)}
-    >
-      <div className="container-page flex flex-wrap items-center justify-between">
-        <a href="#top" className="flex min-h-[64px] items-center font-bold">
+    <header className={state} onKeyDown={e => e.key === 'Escape' && setOpen(false)}>
+      <div className="wrap">
+        <a className="name" href="#top">
           {data.name}
         </a>
-        <button
-          type="button"
-          className="min-h-[44px] px-2 font-medium md:hidden"
-          aria-expanded={open}
-          aria-controls="site-nav"
-          onClick={() => setOpen(!open)}
-        >
+        <button id="menu" type="button" aria-expanded={open} aria-controls="nav" onClick={() => setOpen(!open)}>
           {open ? 'Close' : 'Menu'}
         </button>
-        <nav
-          id="site-nav"
-          aria-label="Main"
-          className={`${open ? 'block' : 'hidden'} w-full pb-4 md:block md:w-auto md:pb-0`}
-        >
-          <ul className="md:flex md:gap-7">
-            {links.map(link => (
-              <li key={link.href}>
-                <a
-                  href={link.href}
-                  onClick={() => setOpen(false)}
-                  className="flex min-h-[44px] items-center underline-offset-4 hover:underline"
-                >
-                  {link.label}
-                </a>
-              </li>
-            ))}
-          </ul>
+        <nav id="nav" aria-label="Main">
+          {links.map(link => (
+            <a key={link.href} href={link.href} onClick={() => setOpen(false)}>
+              {link.label}
+            </a>
+          ))}
         </nav>
       </div>
     </header>

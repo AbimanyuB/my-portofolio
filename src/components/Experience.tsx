@@ -1,37 +1,64 @@
+import { useRef, useState } from 'react'
 import { data } from '../data/portfolio'
+import { clamp, useScroll } from '../lib/useScroll'
+import SectionTitle from './SectionTitle'
 
-export const roleId = (company: string) =>
-  `role-${company.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`
+const digits = [...'0123456789']
 
 export default function Experience() {
+  const list = useRef<HTMLOListElement>(null)
+  const [active, setActive] = useState(0)
+  const { duration } = data.experience[active]
+  const startYear = duration.match(/\d{4}/)![0]
+
+  // The role closest to the middle of the screen is the active one.
+  useScroll(() => {
+    const middle = innerHeight / 2
+    const box = list.current!.getBoundingClientRect()
+    list.current!.style.setProperty('--p', String(clamp((middle - box.top) / box.height)))
+    const distances = [...list.current!.children].map(role => {
+      const { top, height } = role.getBoundingClientRect()
+      return Math.abs(top + height / 2 - middle)
+    })
+    setActive(distances.indexOf(Math.min(...distances)))
+  })
+
   return (
-    <section id="experience" className="container-page py-20 sm:py-28">
-      <h2 className="section-title">Experience</h2>
-      <ol className="mt-12 space-y-16">
-        {data.experience.map(exp => (
-          <li
-            key={exp.company}
-            id={roleId(exp.company)}
-            className="grid gap-x-12 gap-y-4 md:grid-cols-[15rem_1fr]"
-          >
-            <div>
-              <h3 className="text-xl font-bold">{exp.company}</h3>
-              <p className="mt-1 text-muted">{exp.duration}</p>
-              <p className="text-muted">{exp.type}</p>
+    <section className="exp wrap" id="experience">
+      <SectionTitle>Experience</SectionTitle>
+      <div className="cols">
+        <div aria-hidden="true">
+          <div className="dial">
+            <div className="year wide">
+              {[...startYear].map((digit, i) => (
+                <span key={i} style={{ transform: `translateY(-${digit}em)` }}>
+                  {digits.map(d => (
+                    <i key={d}>{d}</i>
+                  ))}
+                </span>
+              ))}
             </div>
-            <div className="max-w-[68ch]">
-              <p className="text-xl font-bold">{exp.role}</p>
-              <p className="mt-1">{exp.project}</p>
-              <ul className="mt-4 list-disc space-y-2 pl-5 leading-relaxed marker:text-mint">
+            <p>{duration}</p>
+          </div>
+        </div>
+        <ol className="roles" ref={list}>
+          {data.experience.map((exp, i) => (
+            <li key={exp.company} className={`role ${i === active ? 'on' : ''}`}>
+              <p className="when">{exp.duration}</p>
+              <h3>{exp.role}</h3>
+              <p className="at">
+                {exp.company}, {exp.project}
+              </p>
+              <ul>
                 {exp.highlights.map(h => (
                   <li key={h}>{h}</li>
                 ))}
               </ul>
-              <p className="mt-4 text-muted">{exp.stack.join(', ')}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
+              <p className="stack">{exp.stack.join(', ')}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
     </section>
   )
 }

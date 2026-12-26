@@ -1,34 +1,30 @@
 import { data } from '../data/portfolio'
+import BlockField from './BlockField'
+import SectionTitle from './SectionTitle'
 
 export default function Contact() {
   return (
-    <section id="contact" className="on-pine bg-pine text-white">
-      <div className="container-page py-20 sm:py-28">
-        <h2 className="section-title">Contact</h2>
-        <p className="mt-4 text-lg text-mint-light">I’m open to new opportunities.</p>
-        <a
-          href={`mailto:${data.email}`}
-          className="text-link mt-6 inline-block py-2 text-[clamp(1rem,4.8vw,3.25rem)] font-bold tracking-tight"
-        >
+    <section className="contact" id="contact">
+      <BlockField top={0.2} fade={0.3} />
+      <div className="wrap">
+        <SectionTitle>Open to new opportunities</SectionTitle>
+        <a className="mail" href={`mailto:${data.email}`}>
           {data.email}
         </a>
-        <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3">
-          <a href={data.cvFile} download className="btn-sun">
-            Download CV (PDF)
+        <div className="acts">
+          <a className="btn" href={data.cvFile} download>
+            Download CV
           </a>
-          <a href={`tel:${data.phone.replace(/[^+\d]/g, '')}`} className="text-link inline-flex min-h-[44px] items-center">
+          <a className="txt" href={`tel:${data.phone.replace(/[^+\d]/g, '')}`}>
             {data.phone}
           </a>
-          <a
-            href={data.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-link inline-flex min-h-[44px] items-center"
-          >
+          <a className="txt" href={data.githubUrl} target="_blank" rel="noopener noreferrer">
             {data.github}
-            <span className="sr-only"> (opens in a new tab)</span>
           </a>
         </div>
+        <p className="copy">
+          © {new Date().getFullYear()} {data.name}
+        </p>
       </div>
     </section>
   )

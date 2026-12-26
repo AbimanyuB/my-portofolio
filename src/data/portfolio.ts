@@ -1,14 +1,13 @@
 export const data = {
   name: 'Abimanyu Bhamakerti',
-  title: 'Tech Lead & Senior Fullstack Developer',
   email: 'abimanyu.bhamakerti@gmail.com',
   phone: '+62 812-9898-8735',
   github: 'github.com/AbimanyuB',
   githubUrl: 'https://github.com/AbimanyuB',
-  location: 'Bogor, Jawa Barat, Indonesia',
   cvFile: '/cv/CV_Abimanyu_Bhamakerti_2026.pdf',
+  tagline: 'Tech lead and senior fullstack developer in Bogor, Indonesia.',
   intro:
-    'I build the financial module of a hospital integration system at Aido Health. Before that I worked on MyTelkomsel, the web platform of Indonesia\'s leading telco, from 2018 to 2025: first as a developer, then as tech lead.',
+    'I build systems that carry heavy traffic: MyTelkomsel, an omnichannel CRM, and now hospital finance at Aido Health.',
 
   skillCategories: [
     {
@@ -175,22 +174,7 @@ export const data = {
       url: 'https://my.telkomsel.com/login/web',
       stack: ['React', 'Node.js', 'MySQL', 'Redis', 'Docker', 'AWS'],
       category: 'Telecommunications',
-    },
-    {
-      name: 'Norito',
-      description:
-        'Movie streaming app where viewers unlock titles with coins.',
-      url: 'https://norito.kr/',
-      stack: ['React', 'Python', 'GCP', 'PostgreSQL'],
-      category: 'Streaming',
-    },
-    {
-      name: 'Taalif Cloud',
-      description:
-        'Publishing platform where authors write, manage and distribute their work online.',
-      url: 'https://taalif.cloud/',
-      stack: ['React', 'Python', 'GCP', 'PostgreSQL'],
-      category: 'Publishing',
+      cover: { image: '/projects/telkomsel.webp', background: '#a80f1c', text: '#ffffff' },
     },
     {
       name: 'WebBook Cloud',
@@ -199,14 +183,16 @@ export const data = {
       url: 'https://webbook.cloud/',
       stack: ['React', 'Python', 'GCP', 'PostgreSQL'],
       category: 'E-Book Platform',
+      cover: { image: '/projects/webbook.webp', background: '#f6d9b8', text: '#2a1a0a' },
     },
     {
-      name: 'Altaif Tech',
+      name: 'Taalif Cloud',
       description:
-        'Company website for Altaif Technology, presenting its services and solutions.',
-      url: 'https://altaiftech.com/',
-      stack: ['React', 'Python', 'GCP', 'SQLite'],
-      category: 'Corporate',
+        'Publishing platform where authors write, manage and distribute their work online.',
+      url: 'https://taalif.cloud/',
+      stack: ['React', 'Python', 'GCP', 'PostgreSQL'],
+      category: 'Publishing',
+      cover: { image: '/projects/taalif.webp', background: '#0b3b3a', text: '#e9fbf7' },
     },
     {
       name: 'Bawsala',
@@ -215,6 +201,24 @@ export const data = {
       url: 'https://bawsala.cloud/',
       stack: ['React', 'Python', 'GCP', 'PostgreSQL'],
       category: 'Analytics',
+      cover: { image: '/projects/bawsala.webp', background: '#d9c6ea', text: '#26103a' },
+    },
+    {
+      name: 'Altaif Tech',
+      description:
+        'Company website for Altaif Technology, presenting its services and solutions.',
+      url: 'https://altaiftech.com/',
+      stack: ['React', 'Python', 'GCP', 'SQLite'],
+      category: 'Corporate',
+      cover: { image: '/projects/altaif.webp', background: '#1c1f4a', text: '#eef0ff' },
+    },
+    {
+      name: 'Norito',
+      description:
+        'Movie streaming app where viewers unlock titles with coins.',
+      url: 'https://norito.kr/',
+      stack: ['React', 'Python', 'GCP', 'PostgreSQL'],
+      category: 'Streaming',
     },
     {
       name: 'Unisys',

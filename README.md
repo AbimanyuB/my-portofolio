@@ -36,15 +36,18 @@ Runs on **http://localhost:5173** by default.
 ```
 src/
 ├── components/
-│   ├── Navbar.tsx         # Sticky nav, menu button on small screens
-│   ├── Hero.tsx           # Name, intro, CV link
-│   ├── CareerTimeline.tsx # Chart of every role, drawn from the experience data
-│   ├── Experience.tsx     # Roles in detail
-│   ├── Portfolio.tsx      # Project list
-│   ├── Skills.tsx         # Skills by area and level
+│   ├── Navbar.tsx         # Header, hides on scroll down, menu button on small screens
+│   ├── Hero.tsx           # Animated name over the block field
+│   ├── BlockField.tsx     # Canvas for the interactive 3D blocks
+│   ├── SectionTitle.tsx   # Heading that slides in when it enters the screen
+│   ├── Experience.tsx     # Roles with a year counter that follows the scroll
+│   ├── Portfolio.tsx      # Stacking project cards with screenshots
+│   ├── Skills.tsx         # Word wall, letter weight shows the level
 │   ├── Education.tsx      # Degrees + languages
-│   ├── Contact.tsx        # Email, phone, GitHub
-│   └── Footer.tsx
+│   └── Contact.tsx        # Email, phone, GitHub, CV
+├── lib/
+│   ├── blockField.ts      # WebGL2 code for the blocks
+│   └── useScroll.ts       # Runs a callback once per frame while scrolling
 ├── data/
 │   └── portfolio.ts       # All content (CV data, projects, skills)
 └── index.css              # Global styles, animations, CSS variables
