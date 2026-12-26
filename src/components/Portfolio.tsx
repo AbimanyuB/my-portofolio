@@ -55,7 +55,7 @@ export default function Portfolio() {
               ),
           )}
         </div>
-        {/* No cover means the site could not be opened, so it is listed without a link. */}
+        {/* Projects without a cover have no site to show, so they are listed without a link. */}
         <div className="more">
           {data.portfolio
             .filter(project => !project.cover)
