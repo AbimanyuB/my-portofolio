@@ -69,7 +69,7 @@ export const data = {
       project: 'MyTelkomsel Web',
       stack: ['Node.js', 'React.js', 'Redux Saga', 'MySQL', 'Redis', 'Docker', 'Jenkins'],
       highlights: [
-        'Developed and maintained fullstack features and RESTful APIs for MyTelkomsel Web, supporting 10,000+ daily customers at telco scale.',
+        'Developed and maintained fullstack features and RESTful APIs for MyTelkomsel Web, supporting 1,000,000+ daily customers at telco scale.',
         'Built dynamic React.js interfaces with Redux Saga for complex asynchronous workflows.',
         'Utilized MySQL and Redis for efficient data storage and caching, and automated Docker/Jenkins CI/CD releases.',
       ],
