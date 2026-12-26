@@ -1,13 +1,12 @@
 # Portfolio Frontend
 
-Personal introduction website for Abimanyu Bhamakerti — built with React, TypeScript, Vite, Tailwind CSS, and Framer Motion.
+Personal introduction website for Abimanyu Bhamakerti — built with React, TypeScript, Vite, and Tailwind CSS.
 
 ## Tech Stack
 
 - **React 18** + **TypeScript**
 - **Vite 4** (dev server & bundler)
 - **Tailwind CSS** (styling)
-- **Framer Motion** (animations)
 - **React Icons**
 
 ## Requirements
@@ -37,15 +36,14 @@ Runs on **http://localhost:5173** by default.
 ```
 src/
 ├── components/
-│   ├── CustomCursor.tsx   # Magnetic cursor with spring physics
-│   ├── Navbar.tsx         # Sticky nav with active section highlight
-│   ├── Hero.tsx           # Animated hero with typewriter & terminal card
-│   ├── About.tsx          # Summary, stats, contact info
-│   ├── Skills.tsx         # Categorized skills with animated bars
-│   ├── Experience.tsx     # Animated vertical timeline
-│   ├── Portfolio.tsx      # 3D tilt project cards
-│   ├── Education.tsx      # Degree cards + languages
-│   ├── Contact.tsx        # Clickable contact cards + CTA
+│   ├── Navbar.tsx         # Sticky nav, menu button on small screens
+│   ├── Hero.tsx           # Name, intro, CV link
+│   ├── CareerTimeline.tsx # Chart of every role, drawn from the experience data
+│   ├── Experience.tsx     # Roles in detail
+│   ├── Portfolio.tsx      # Project list
+│   ├── Skills.tsx         # Skills by area and level
+│   ├── Education.tsx      # Degrees + languages
+│   ├── Contact.tsx        # Email, phone, GitHub
 │   └── Footer.tsx
 ├── data/
 │   └── portfolio.ts       # All content (CV data, projects, skills)
