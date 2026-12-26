@@ -54,7 +54,7 @@ export const data = {
       stack: ['Node.js', 'NestJS', 'React.js', 'Next.js', 'TypeScript', 'Redux Saga', 'Redux Toolkit', 'MySQL', 'Redis', 'RabbitMQ', 'Apache Kafka', 'Socket.IO', 'WebRTC', 'Docker', 'Jenkins', 'AWS', 'GCP'],
       highlights: [
         'Led and mentored a cross-functional engineering team of 20 developers on MyTelkomsel Web through sprint planning, code reviews, and technical guidance.',
-        'Built and scaled features supporting 10,000+ daily customers across MyTelkomsel Web while maintaining high availability and low-latency APIs.',
+        'Built and scaled features supporting 1,000,000+ daily customers across MyTelkomsel Web while maintaining high availability and low-latency APIs.',
         'Acted as Business Analyst translating stakeholder requirements into UML diagrams, YAML API specs, database designs, and engineering guidelines.',
         'Architected and built RaiseCall, an omnichannel CRM integrating WhatsApp, Telegram, Facebook, Twitter, and WebRTC voice communications.',
         'Implemented real-time messaging with Socket.IO and event-driven processing using RabbitMQ and Apache Kafka for reliable, low-latency operations.',
@@ -102,7 +102,7 @@ export const data = {
     {
       name: 'MyTelkomsel Web',
       description:
-        'Customer portal for Telkomsel, used by 10,000+ customers a day to manage accounts, subscribe to services, pay bills and get support.',
+        'Customer portal for Telkomsel, used by 1,000,000+ customers a day to manage accounts, subscribe to services, pay bills and get support.',
       url: 'https://my.telkomsel.com/login/web',
       stack: ['React', 'Node.js', 'MySQL', 'Redis', 'Docker', 'AWS'],
       category: 'Telecommunications',
