@@ -186,6 +186,15 @@ export const data = {
       cover: { image: '/projects/telkomsel.webp', background: '#a80f1c', text: '#ffffff' },
     },
     {
+      name: 'CVForge AI',
+      description:
+        'ATS resume builder with a live preview, an ATS score and PDF export. AI helps rewrite bullet points and match a CV to a job description.',
+      url: 'https://cvforge-builder.cloud.run',
+      stack: ['React', 'Python', 'FastAPI', 'Gemini', 'GCP'],
+      category: 'AI Tools',
+      cover: { image: '/projects/cvforge.webp', background: '#c3d6ff', text: '#0b1f4d' },
+    },
+    {
       name: 'WebBook Cloud',
       description:
         'Reading platform for e-books and webbooks, with progress tracking and bookmarks.',
