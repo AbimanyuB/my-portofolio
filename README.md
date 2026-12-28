@@ -53,7 +53,7 @@ src/
 └── index.css              # Global styles, animations, CSS variables
 public/
 └── cv/
-    └── CV_Abimanyu_Bhamakerti_2026.pdf
+    └── CV_Abimanyu_Bhamakerti_Senior_Fullstack_2027.pdf
 ```
 
 ## Updating Content

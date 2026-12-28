@@ -6,7 +6,7 @@ export const data = {
   githubUrl: 'https://github.com/AbimanyuB',
   linkedin: 'linkedin.com/in/abimanyu-bhamakerti',
   linkedinUrl: 'https://www.linkedin.com/in/abimanyu-bhamakerti',
-  cvFile: '/cv/CV_Abimanyu_Bhamakerti_2026.pdf',
+  cvFile: '/cv/CV_Abimanyu_Bhamakerti_Senior_Fullstack_2027.pdf',
   tagline: 'Tech lead and senior fullstack developer in Bogor, Indonesia.',
   intro:
     'I build systems that carry heavy traffic: MyTelkomsel, an omnichannel CRM, and now hospital finance at Aido Health.',
